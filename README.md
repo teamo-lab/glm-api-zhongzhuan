@@ -1,8 +1,9 @@
 # GLM API 中转
 
-TeamoRouter 官方维护的 GLM API 中转接入说明：不用 智谱 账号，也不用海外信用卡，注册后用一个 API Key 调用 3 个 GLM 模型，同一个 Key 也能调用 Claude、GPT、Gemini、DeepSeek、Kimi、Qwen、GLM 等其他模型，按量计费、没有月费。
+TeamoRouter 官方维护的 GLM API 中转接入说明：不用 智谱 账号，也不用海外信用卡，注册后用一个 API Key 调用 4 个 GLM 模型，同一个 Key 也能调用 Claude、GPT、Gemini、DeepSeek、Kimi、Qwen、GLM 等其他模型，按量计费、没有月费。
 
 - 官网：<https://teamorouter.com/zh>
+- GLM API 中转页（全部模型、官方价、企业对公）：<https://teamorouter.com/zh/glm-api-zhongzhuan>
 - 模型广场（每个模型的官方价、上下文和接入示例）：<https://teamorouter.com/zh/models>
 - 创建 API Key：<https://teamorouter.com/dashboard?tab=api-keys>
 
@@ -17,10 +18,11 @@ API Key 格式是 `sk-teamo-…`。新账号余额为 0，先在控制台充值�
 
 ## GLM 模型 ID 与官方价
 
-价格为厂商官方价（美元 / 每百万 tokens），取自 TeamoRouter 模型目录（2026-11-26），实际扣费价以模型页为准。
+价格为厂商官方价（美元 / 每百万 tokens），取自 TeamoRouter 模型目录（2026-11-30），实际扣费价以模型页为准。
 
 | 模型 | 模型 ID | 官方输入价 | 官方输出价 | 上下文 |
 |---|---|---|---|---|
+| [GLM-5.4](https://teamorouter.com/zh/models/glm-5.4) | `glm-5.4` | $1.40 | $4.40 | 1M |
 | [GLM-5.3-Flash (Ox Alpha)](https://teamorouter.com/zh/models/glm-5.3-flash) | `glm-5.3-flash` | $0.11 | $0.40 | 1M |
 | [GLM-5.3](https://teamorouter.com/zh/models/glm-5.3) | `glm-5.3` | $1.40 | $4.40 | 1M |
 | [GLM-5.2](https://teamorouter.com/zh/models/glm-5.2) | `glm-5.2` | $1.40 | $4.40 | 1M |
@@ -31,9 +33,9 @@ API Key 格式是 `sk-teamo-…`。新账号余额为 0，先在控制台充值�
 export ANTHROPIC_BASE_URL=https://api.teamorouter.com
 export ANTHROPIC_AUTH_TOKEN=<你的 TeamoRouter API Key>
 export ANTHROPIC_API_KEY=""
-export ANTHROPIC_MODEL=glm-5.3-flash
-export ANTHROPIC_DEFAULT_OPUS_MODEL=glm-5.3-flash
-export ANTHROPIC_DEFAULT_SONNET_MODEL=glm-5.3-flash
+export ANTHROPIC_MODEL=glm-5.4
+export ANTHROPIC_DEFAULT_OPUS_MODEL=glm-5.4
+export ANTHROPIC_DEFAULT_SONNET_MODEL=glm-5.4
 claude
 ```
 
@@ -46,7 +48,7 @@ Claude Code 安装与接入：<https://teamorouter.com/zh/docs/install-claude-co
 ```toml
 # ~/.codex/config.toml
 model_provider = "teamorouter"
-model = "glm-5.3-flash"
+model = "glm-5.4"
 
 [model_providers.teamorouter]
 name = "TeamoRouter"
@@ -60,7 +62,7 @@ Codex 安装与接入：<https://teamorouter.com/zh/docs/install-codex>
 
 ## Cherry Studio
 
-设置 → 模型服务 → 添加提供商：提供商类型选 **OpenAI**，API 地址填 `https://api.teamorouter.com`，API 密钥填 TeamoRouter 的 Key，点「获取模型列表」后选 `glm-5.3-flash`。
+设置 → 模型服务 → 添加提供商：提供商类型选 **OpenAI**，API 地址填 `https://api.teamorouter.com`，API 密钥填 TeamoRouter 的 Key，点「获取模型列表」后选 `glm-5.4`。
 图文步骤：<https://teamorouter.com/zh/docs/install-cherry-studio>
 
 ## Python（OpenAI SDK）
@@ -71,7 +73,7 @@ from openai import OpenAI
 
 client = OpenAI(base_url="https://api.teamorouter.com/v1", api_key="<你的 TeamoRouter API Key>")
 resp = client.chat.completions.create(
-    model="glm-5.3-flash",
+    model="glm-5.4",
     messages=[{"role": "user", "content": "你好"}],
 )
 print(resp.choices[0].message.content)
@@ -83,13 +85,13 @@ print(resp.choices[0].message.content)
 curl https://api.teamorouter.com/v1/chat/completions \
   -H "Authorization: Bearer $TEAMOROUTER_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model": "glm-5.3-flash", "messages": [{"role": "user", "content": "你好"}]}'
+  -d '{"model": "glm-5.4", "messages": [{"role": "user", "content": "你好"}]}'
 ```
 
 ## 企业对公与发票
 
 企业账号共用一个钱包，支持成员管理和按成员分配预算。支持对公转账充值；增值税专用发票和普通发票都可以在控制台充值记录里申请，按实际消耗金额开具，开票产生的 6% 税点由客户承担。
-字节跳动、腾讯及北京大学、清华大学、香港大学、哈尔滨工业大学等高校的团队在用 TeamoRouter。企业采购：<https://teamorouter.com/enterprise>
+企业采购：<https://teamorouter.com/enterprise>
 
 ## 常见问题
 
@@ -114,4 +116,4 @@ curl https://api.teamorouter.com/v1/chat/completions \
 
 ---
 
-本仓库由 TeamoRouter 团队维护（更新于 2026-11-26），示例代码以 MIT 协议开源。
+本仓库由 TeamoRouter 团队维护（更新于 2026-11-30），示例代码以 MIT 协议开源。
